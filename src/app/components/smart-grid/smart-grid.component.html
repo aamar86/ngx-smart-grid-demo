@@ -1,0 +1,66 @@
+
+<div class="grid-container">
+  <div class="grid-toolbar">
+    <div class="title">
+      <span class="title-badge">Pro</span>
+      <span class="title-text">Employee Tasks</span>
+    </div>
+    <div class="search">
+      <span class="search-icon">🔎</span>
+      <input
+        type="text"
+        placeholder="Search by keywords..."
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"/>
+    </div>
+  </div>
+
+  <table class="grid-table">
+    <thead>
+      <tr>
+        <th *ngFor="let col of columns">{{ col.header }}</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of pagedData">
+        <td *ngFor="let col of columns">
+          <span
+            [class]="col.field === 'status' ? statusClass(row[col.field]) : ''">
+            {{ row[col.field] }}
+          </span>
+        </td>
+        <td class="actions">
+          <button class="icon-btn view" (click)="view(row)" title="View">🔍</button>
+          <button class="icon-btn edit" (click)="edit(row)" title="Edit">✏️</button>
+          <button class="icon-btn delete" (click)="delete(row)" title="Delete">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="pagedData.length === 0">
+        <td class="empty" [attr.colspan]="columns.length + 1">No results found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button
+      class="page-btn"
+      [disabled]="currentPage === 1 || totalPages === 0"
+      (click)="changePage(currentPage - 1)">
+      <span class="icon">«</span> Prev
+    </button>
+    <button
+      *ngFor="let p of pageNumbers"
+      class="page-number"
+      [class.active]="p === currentPage"
+      (click)="changePage(p)">
+      {{ p }}
+    </button>
+    <button
+      class="page-btn"
+      [disabled]="currentPage === totalPages || totalPages === 0"
+      (click)="changePage(currentPage + 1)">
+      Next <span class="icon">»</span>
+    </button>
+  </div>
+</div>
